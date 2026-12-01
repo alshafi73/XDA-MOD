@@ -24,14 +24,12 @@ jobs:
     "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
-        run: |
-          unzip -q XDA_MOD_Android_Project.zip -d project
+        run: unzip -q XDA_MOD_Android_Project.zip -d project
           PROJECT_DIR=$(find project -name settings.gradle -printf '%h\n' | head -n 1)
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
       - name: Build APK
-        run: |
-          cd "$PROJECT_DIR"
+        run: cd "$PROJECT_DIR"
           gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
