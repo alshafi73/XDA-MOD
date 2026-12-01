@@ -19,8 +19,7 @@ jobs:
           gradle-version: 8.9
 
       - - name: Setup Android SDK
-  run: |
-    SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+  run: SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
     yes | "$SDKMANAGER" --licenses
     "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
